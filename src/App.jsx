@@ -12,6 +12,11 @@ import MyPage from "./pages/MyPage";
 import WrongNotePage from "./pages/WrongNotePage";
 import SetDetailPage from "./pages/SetDetailPage";
 import SolvePage from "./pages/SolvePage";
+import CreateInfoPage from "./pages/CreateInfoPage";
+import QuestionEditorPage from "./pages/QuestionEditorPage";
+import CreateReviewPage from "./pages/CreateReviewPage";
+import AiSourcePage from "./pages/AiSourcePage";
+import CloneSetPage from "./pages/CloneSetPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -27,6 +32,11 @@ const PAGES = {
   wrongNotes: WrongNotePage,
   setDetail: SetDetailPage,
   solve: SolvePage,
+  createInfo: CreateInfoPage,
+  questionEditor: QuestionEditorPage,
+  createReview: CreateReviewPage,
+  createAi: AiSourcePage,
+  cloneSet: CloneSetPage,
 };
 
 function App() {

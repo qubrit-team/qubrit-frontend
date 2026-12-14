@@ -1,0 +1,8 @@
+.choiceEditor { display: flex; flex-direction: column; }
+.choiceRow { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #222; }
+.choiceRow input { flex: 1; min-width: 0; background: none; border: 0; outline: none; color: #fff; font-size: 15px; }
+.choiceRow.isCorrect input { font-weight: 700; }
+.choiceMark { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #666; }
+.choiceRow.isCorrect .choiceMark { border-color: #9355f6; background: #9355f6 url('/assets/createClassroom/check.svg') center / 12px no-repeat; }
+.choiceRemove { color: #777; font-size: 18px; }
+.choiceAdd { align-self: flex-start; padding: 14px 0; font-size: 14px; font-weight: 700; color: #fff; }

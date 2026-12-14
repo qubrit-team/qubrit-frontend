@@ -29,7 +29,10 @@ export async function request(path, options = {}) {
     res = await fetch(`${BASE_URL}${path}`, {
       ...options,
       headers: {
-        "Content-Type": "application/json",
+        // 파일 업로드(FormData)는 브라우저가 Content-Type을 정하게 둔다
+        ...(options.body instanceof FormData
+          ? {}
+          : { "Content-Type": "application/json" }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });

@@ -14,3 +14,13 @@ export function fetchMySets({ page = 0, size = 20 } = {}) {
   const params = new URLSearchParams({ scope: 'mine', page, size })
   return request(`/api/sets?${params}`)
 }
+
+export const createSet = (body) => request('/api/sets', { method: 'POST', body: JSON.stringify(body) })
+export const updateSet = (id, body) => request(`/api/sets/${id}`, { method: 'PUT', body: JSON.stringify(body) })
+export const publishSet = (id) => request(`/api/sets/${id}/publish`, { method: 'POST' })
+
+export const addQuestion = (setId, body) =>
+  request(`/api/sets/${setId}/questions`, { method: 'POST', body: JSON.stringify(body) })
+export const updateQuestion = (id, body) =>
+  request(`/api/questions/${id}`, { method: 'PUT', body: JSON.stringify(body) })
+export const deleteQuestion = (id) => request(`/api/questions/${id}`, { method: 'DELETE' })

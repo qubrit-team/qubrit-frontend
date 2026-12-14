@@ -1,0 +1,8 @@
+.questionSlots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.questionSlot { aspect-ratio: 1 / 0.85; border-radius: 12px; border: 1px solid transparent; font-weight: 700; font-size: 15px; color: #fff; }
+.questionSlot.isDone { background: #9355f6; color: #0b0b0b; }
+.questionSlot.isError { background: #1e1e1e; border-color: #ff5a5f; }
+.questionSlot.isEmpty { border: 1px dashed #3a3a3a; color: #8a8a8a; }
+.questionSlot.isCurrent { background: #2a2a2a; color: #fff; border-color: #fff; }
+.questionSlot.isCurrent.isError { border-color: #ff5a5f; }
+.questionSlot.isAdd { border: 1px dashed #9355f6; color: #9355f6; font-size: 20px; }

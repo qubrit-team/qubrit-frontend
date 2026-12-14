@@ -1,0 +1,56 @@
+.textBtn { font-size: 13px; font-weight: 700; color: #ddd; }
+.visibilityList { display: flex; flex-direction: column; gap: 6px; }
+.visibilityList .radioOptionText strong { color: #fff; }
+.visibilityList .radioOptionText small { color: #9a9a9a; }
+.visibilityList .radioOption { background: transparent; border-color: transparent; }
+.visibilityRow { display: flex; align-items: center; gap: 8px; }
+.visibilityRow .radioOption { flex: 1; }
+.classBadge { flex: none; padding: 6px 12px; border-radius: 14px; background: #1e1e1e; font-size: 12px; font-weight: 700; }
+
+.editorHead { display: flex; align-items: baseline; justify-content: space-between; margin-top: 20px; }
+.editorHead h1 { font-size: 22px; font-weight: 800; }
+.editorHead span { font-size: 13px; color: #9a9a9a; }
+.editorHead strong { color: #9355f6; }
+.slotLegend { display: flex; gap: 14px; margin-top: 10px; font-size: 11px; color: #9a9a9a; }
+.slotLegend span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; }
+.legendDone::before { background: #9355f6; }
+.legendError::before { background: #ff5a5f; }
+.legendEmpty::before { border: 1px dashed #777; }
+.reorderRow { display: flex; gap: 8px; margin-top: 10px; }
+.reorderRow button { flex: 1; }
+.reorderRow button:disabled { opacity: 0.35; }
+.typeRow { display: flex; justify-content: space-between; gap: 16px; }
+.pillRow { display: flex; gap: 8px; }
+.pointsBox { display: flex; align-items: center; gap: 4px; height: 40px; padding: 0 12px; border: 1px solid #333; border-radius: 12px; color: #9a9a9a; font-size: 13px; }
+.pointsBox input { width: 44px; border: 0; background: none; color: #fff; font-weight: 800; font-size: 15px; text-align: right; outline: none; }
+.addBlock { align-self: flex-start; margin-top: 10px; }
+.codeInput { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #161616; }
+.codeInputHead { display: flex; justify-content: space-between; font-size: 12px; color: #9a9a9a; }
+.codeInput textarea { width: 100%; margin-top: 8px; border: 0; background: none; color: #fff; font: 13px/1.7 ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; resize: vertical; white-space: pre; }
+.removeQuestion { align-self: flex-start; margin-top: 18px; color: #ff7a7f; }
+
+.reviewList { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; list-style: none; }
+.reviewItem { display: flex; gap: 14px; width: 100%; padding: 14px 16px; border-radius: 14px; background: #161616; color: #fff; text-align: left; }
+.reviewNo { font-weight: 800; color: #9355f6; }
+.reviewText { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.reviewText strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.reviewText small { font-size: 12px; color: #9a9a9a; }
+.reviewText small.isError { color: #ff7a7f; }
+
+.aiBadge { padding: 6px 12px; border-radius: 14px; background: #1e1e1e; color: #fff; font-size: 12px; font-weight: 700; }
+.sourceCard { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 16px; border-radius: 16px; background: #161616; }
+.sourceCard span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sourceCard strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.sourceCard small { font-size: 12px; color: #9a9a9a; }
+.sourceCard button { width: 32px; height: 32px; border-radius: 50%; background: #000; color: #fff; }
+.sourceEmpty { margin-top: 22px; padding: 22px; border-radius: 16px; background: #161616; color: #9a9a9a; text-align: center; font-size: 14px; }
+.sourceTypes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.sourceTypes label { display: flex; justify-content: center; padding: 12px 0; border: 1px dashed #444; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.sourceTypes input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.fieldPair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pageRange { display: flex; align-items: center; gap: 4px; }
+.pageRange input { padding-left: 8px; padding-right: 4px; }
+.countRow { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
+.countRow .formLabel { margin: 0; }
+.ratioLabels { display: flex; justify-content: space-between; font-size: 13px; color: #ddd; }
+.ratioSlider { width: 100%; margin-top: 14px; accent-color: #9355f6; }
