@@ -30,6 +30,10 @@ import OnboardingPage from "./pages/OnboardingPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import SchedulePage from "./pages/SchedulePage";
 import AnalysisPage from "./pages/AnalysisPage";
+import InterviewPage from "./pages/InterviewPage";
+import InterviewRunPage from "./pages/InterviewRunPage";
+import InterviewResultPage from "./pages/InterviewResultPage";
+import InterviewHistoryPage from "./pages/InterviewHistoryPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -63,6 +67,10 @@ const PAGES = {
   resetPassword: ResetPasswordPage,
   schedule: SchedulePage,
   analysis: AnalysisPage,
+  interview: InterviewPage,
+  interviewRun: InterviewRunPage,
+  interviewResult: InterviewResultPage,
+  interviewHistory: InterviewHistoryPage,
 };
 
 function App() {

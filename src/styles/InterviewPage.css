@@ -1,0 +1,14 @@
+.interviewPage { padding-bottom: 34px; }
+.interviewTime { margin-top: 24px; font-size: 13px; color: #9a9a9a; }
+.interviewTime.isLow { color: #ff7a7f; }
+.interviewQuestion { margin: 10px 0 18px; font-size: 22px; font-weight: 800; line-height: 1.5; }
+.interviewAnswer { width: 100%; min-height: 220px; padding: 16px; border: 1px solid #333; border-radius: 16px; background: #000; color: #fff; font: inherit; font-size: 15px; line-height: 1.6; resize: vertical; }
+.interviewAnswer:focus { outline: none; border-color: #9355f6; }
+.interviewPage .secondaryBtn.isListening { border-color: #9355f6; background: #231838; }
+.interviewList { display: flex; flex-direction: column; gap: 14px; margin-top: 16px; list-style: none; }
+.interviewList li { padding: 16px; border-radius: 16px; background: #161616; }
+.interviewList li > strong, .interviewList button strong { display: block; font-size: 15px; line-height: 1.5; }
+.interviewList p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: #ccc; white-space: pre-wrap; }
+.interviewList small { display: block; margin-top: 8px; font-size: 12px; color: #8a8a8a; }
+.interviewList button { width: 100%; color: #fff; text-align: left; }
+.interviewPage .darkPill { padding-left: 2px; padding-right: 2px; font-size: 13px; white-space: nowrap; }

@@ -1,0 +1,8 @@
+.micBackdrop { position: fixed; inset: 0; z-index: 30; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.6); }
+.micDialog { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 420px; padding: 36px 24px 30px; border-radius: 30px 30px 0 0; background: #1e1e1e; color: #fff; text-align: center; }
+.micDialog img { height: auto; }
+.micDialog h2 { font-size: 20px; font-weight: 800; }
+.micDialog p { font-size: 14px; line-height: 1.6; color: #ccc; }
+.micDialog ol { align-self: stretch; display: flex; flex-direction: column; gap: 8px; padding-left: 20px; font-size: 13px; color: #ccc; text-align: left; }
+.micAllow { align-self: stretch; height: 56px; margin-top: 6px; border-radius: 28px; background: #9355f6; color: #000; font-size: 15px; font-weight: 800; }
+.micText { font-size: 14px; font-weight: 700; color: #ccc; padding: 8px; }

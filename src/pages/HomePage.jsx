@@ -125,7 +125,7 @@ function HomePage({ onNavigate }) {
         </div>
 
         <div className="quickGrid">
-          <button type="button" className="quickLink">
+          <button type="button" className="quickLink" onClick={() => onNavigate('interview')}>
             <img src="/assets/illust/ai-mic.png" alt="" width="38" height="38" />AI 면접 연습
           </button>
           <button type="button" className="quickLink" onClick={() => setTutorNotice(true)}>
