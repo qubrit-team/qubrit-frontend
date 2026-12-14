@@ -5,6 +5,7 @@ import ProgressBar from '../components/ProgressBar'
 import ChoiceList from '../components/ChoiceList'
 import QuestionNavigator from '../components/QuestionNavigator'
 import QuizResult from '../components/QuizResult'
+import CodeBlock from '../components/CodeBlock'
 import { fetchSet } from '../api/sets'
 import { startAttempt, submitAnswer, finishAttempt } from '../api/attempts'
 import { ApiError, describeError } from '../api/http'
@@ -102,7 +103,7 @@ function SolvePage({ onNavigate, params }) {
   const { questions, baseSeconds, startedNow } = data
   const elapsed = baseSeconds + Math.max(0, now - startedNow) / 1000
   if (finished) {
-    return <QuizResult attempt={finished} questions={questions} elapsedSeconds={elapsed} onWrongNotes={() => onNavigate('wrongNotes')} onHome={() => onNavigate('home')} onSearch={() => onNavigate('search')} />
+    return <QuizResult attempt={finished} questions={questions} elapsedSeconds={elapsed} onNavigate={onNavigate} />
   }
 
   const q = questions[index]
@@ -112,48 +113,42 @@ function SolvePage({ onNavigate, params }) {
   const hasAnswer = q.type === 'MCQ' ? selection?.choiceId != null : Boolean(selection?.text?.trim())
 
   const isMcq = q.type === 'MCQ'
+  const select = (patch) => setPicked((prev) => ({ ...prev, [q.id]: patch }))
+
+  // 문항 목록의 '제출': 고른 답 중 아직 안 보낸 것을 보내고 풀이를 끝낸다
   const submitAll = async () => {
     setActionError('')
     setBusy(true)
     try {
-      await finish(submitted)
+      if (!locked && hasAnswer) await send(q, selection)
+      setFinished(await finishAttempt(data.attempt.id))
     } catch (err) {
       setActionError(describeError(err))
+      setNavOpen(false)
     } finally {
       setBusy(false)
     }
   }
 
-  const select = (patch) => setPicked((prev) => ({ ...prev, [q.id]: patch }))
-
-  // 풀이를 끝낸다. 풀지 않은 문제가 있으면 한 번 더 확인
-  const finish = async (done) => {
-    const left = questions.filter((x) => !done[x.id]).length
-    if (left > 0 && !window.confirm(`풀지 않은 문제가 ${left}개 있어요. 제출할까요?`)) return
-    setFinished(await finishAttempt(data.attempt.id))
+  // 답 하나를 서버에 보낸다. 이미 제출한 문제(409)는 넘어간다
+  const send = async (question, answer) => {
+    const body = question.type === 'MCQ' ? { selectedChoiceId: answer.choiceId } : { answerText: answer.text.trim() }
+    try {
+      await submitAnswer(data.attempt.id, question.id, body)
+    } catch (err) {
+      if (!(err instanceof ApiError && err.status === 409)) throw err
+    }
+    setSubmitted((prev) => ({ ...prev, [question.id]: true }))
   }
 
-  // 현재 문제를 제출하고 다음 문제로(마지막이면 풀이 종료)
+  // 현재 문제를 제출하고 다음 문제로. 마지막 문제면 남은 문제를 확인하는 목록을 연다
   const next = async () => {
     setActionError('')
     setBusy(true)
     try {
-      let doneNow = submitted
-      if (!locked) {
-        const body = q.type === 'MCQ' ? { selectedChoiceId: selection.choiceId } : { answerText: selection.text.trim() }
-        try {
-          await submitAnswer(data.attempt.id, q.id, body)
-        } catch (err) {
-          if (!(err instanceof ApiError && err.status === 409)) throw err // 이미 제출된 문제는 넘어간다
-        }
-        doneNow = { ...submitted, [q.id]: true }
-        setSubmitted(doneNow)
-      }
-      if (!isLast) {
-        setIndex(index + 1)
-        return
-      }
-      await finish(doneNow)
+      if (!locked) await send(q, selection)
+      if (!isLast) setIndex(index + 1)
+      else setNavOpen(true)
     } catch (err) {
       setActionError(describeError(err))
     } finally {
@@ -163,7 +158,7 @@ function SolvePage({ onNavigate, params }) {
 
   return (
     <div className="screen solvePage">
-      <QuizHeader elapsedSeconds={elapsed} onClose={leave} saved={isMcq && locked} onSubmit={isMcq ? submitAll : undefined} />
+      <QuizHeader elapsedSeconds={elapsed} onClose={leave} saved={locked} onSubmit={() => setNavOpen(true)} />
 
       <div className="solveTitleRow">
         <h1 className="solveTitle">{index + 1}번 문제</h1>
@@ -171,7 +166,7 @@ function SolvePage({ onNavigate, params }) {
       </div>
       <ProgressBar value={index + 1} max={questions.length} />
 
-      {q.passage && <div className="passageBox">{q.passage}</div>}
+      {q.passage && <CodeBlock text={q.passage} />}
       <p className="questionText">{q.content}</p>
 
       {isMcq ? (
@@ -224,7 +219,9 @@ function SolvePage({ onNavigate, params }) {
         <QuestionNavigator
           questions={questions}
           current={index}
-          answeredIds={new Set(Object.keys(submitted).map(Number))}
+          answeredIds={new Set([...Object.keys(submitted).map(Number), ...(hasAnswer ? [q.id] : [])])}
+          busy={busy}
+          onSubmit={submitAll}
           onSelect={(i) => { setIndex(i); setNavOpen(false) }}
           onClose={() => setNavOpen(false)}
         />

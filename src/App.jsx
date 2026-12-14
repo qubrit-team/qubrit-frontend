@@ -17,6 +17,8 @@ import QuestionEditorPage from "./pages/QuestionEditorPage";
 import CreateReviewPage from "./pages/CreateReviewPage";
 import AiSourcePage from "./pages/AiSourcePage";
 import CloneSetPage from "./pages/CloneSetPage";
+import CommentsPage from "./pages/CommentsPage";
+import ReportPage from "./pages/ReportPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -37,6 +39,8 @@ const PAGES = {
   createReview: CreateReviewPage,
   createAi: AiSourcePage,
   cloneSet: CloneSetPage,
+  comments: CommentsPage,
+  report: ReportPage,
 };
 
 function App() {

@@ -1,0 +1,6 @@
+.commentItem { padding: 16px 0; border-bottom: 1px solid #1f1f1f; }
+.commentMeta { font-size: 12px; color: #9a9a9a; }
+.commentBody { margin-top: 8px; font-size: 14px; line-height: 1.55; color: #fff; white-space: pre-wrap; overflow-wrap: anywhere; }
+.commentActions { display: flex; gap: 14px; margin-top: 10px; }
+.commentActions button { font-size: 12px; color: #9a9a9a; }
+.commentActions button[aria-pressed='true'] { color: #9355f6; font-weight: 700; }

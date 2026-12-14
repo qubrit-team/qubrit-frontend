@@ -12,3 +12,4 @@
 .quizResult .resultBarSecondary, .quizResult .resultBarPrimary { flex: 1; height: 56px; border-radius: 999px; font-size: 15px; font-weight: 700; }
 .quizResult .resultBarSecondary { background: #161616; color: #fff; }
 .quizResult .resultBarPrimary { background: #9355f6; color: #000; }
+.quizResult .resultToast { margin-top: 10px; text-align: center; font-size: 13px; color: #9355f6; }

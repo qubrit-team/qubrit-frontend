@@ -1,8 +1,18 @@
 import { request } from './http'
 
 // 공개 문제 세트 검색. sort: 'latest' | 'popular' | 'trust'
-export function searchSets({ subject = '', q = '', sort = 'latest', page = 0, size = 20 } = {}) {
+export function searchSets({
+  subject = '', q = '', sort = 'latest', page = 0, size = 20,
+  department = '', grade = '', difficulty = [], minTrust = 0, type = [], tag = [], excludeSolved = false,
+} = {}) {
   const params = new URLSearchParams({ scope: 'public', subject, q, sort, page, size })
+  if (department) params.set('department', department)
+  if (grade) params.set('grade', grade)
+  if (minTrust > 0) params.set('minTrust', minTrust)
+  if (excludeSolved) params.set('excludeSolved', 'true')
+  difficulty.forEach((v) => params.append('difficulty', v))
+  type.forEach((v) => params.append('type', v))
+  tag.forEach((v) => params.append('tag', v))
   return request(`/api/sets?${params}`)
 }
 
@@ -24,3 +34,8 @@ export const addQuestion = (setId, body) =>
 export const updateQuestion = (id, body) =>
   request(`/api/questions/${id}`, { method: 'PUT', body: JSON.stringify(body) })
 export const deleteQuestion = (id) => request(`/api/questions/${id}`, { method: 'DELETE' })
+export const deleteSet = (id) => request(`/api/sets/${id}`, { method: 'DELETE' })
+export const fetchTags = () => request('/api/sets/tags')
+
+export const voteQuestion = (questionId, vote, reason = null) =>
+  request(`/api/questions/${questionId}/votes`, { method: 'POST', body: JSON.stringify({ vote, reason }) })

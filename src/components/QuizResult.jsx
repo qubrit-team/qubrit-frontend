@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import ResultSummary from './ResultSummary'
 import ResultStat from './ResultStat'
 import ResultActionButton from './ResultActionButton'
 import QuestionResultGrid from './QuestionResultGrid'
 import WrongAnswerCard from './WrongAnswerCard'
+import QuestionVote from './QuestionVote'
 import RecommendCard from './RecommendCard'
+import { searchSets } from '../api/sets'
 import { formatElapsed } from '../utils/time'
 import '../styles/QuizResult.css'
 
@@ -18,7 +20,7 @@ const answerLabel = (q, a) => {
 }
 
 // 풀이 종료 후 결과: 점수, 문항별 정오, 선택한 문항의 해설
-function QuizResult({ attempt, questions, elapsedSeconds, onHome, onSearch, onWrongNotes }) {
+function QuizResult({ attempt, questions, elapsedSeconds, onNavigate }) {
   const byQuestion = new Map(attempt.answers.map((a) => [a.questionId, a]))
   const statuses = questions.map((q) => {
     const a = byQuestion.get(q.id)
@@ -27,25 +29,59 @@ function QuizResult({ attempt, questions, elapsedSeconds, onHome, onSearch, onWr
   const wrongCount = statuses.filter((s) => s !== 'right').length
   const firstWrong = statuses.findIndex((s) => s !== 'right')
   const [selected, setSelected] = useState(firstWrong === -1 ? 0 : firstWrong)
+  const [similar, setSimilar] = useState(null)
+  const [toast, setToast] = useState('')
 
   const q = questions[selected]
   const a = byQuestion.get(q.id)
-  const percent = attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0
+  const percent = attempt.totalPoints
+    ? Math.round((attempt.earnedPoints / attempt.totalPoints) * 100)
+    : attempt.total ? Math.round((attempt.score / attempt.total) * 100) : 0
+  const diff = attempt.classAverage == null ? null : percent - attempt.classAverage
+
+  // 같은 과목에서 아직 풀지 않은 인기 세트를 하나 추천한다
+  useEffect(() => {
+    if (!attempt.subject) return
+    searchSets({ subject: attempt.subject, sort: 'popular', excludeSolved: true, size: 5 })
+      .then((res) => setSimilar(res.items.find((s) => s.id !== attempt.setId && !s.mine) ?? null))
+      .catch(() => {})
+  }, [attempt.subject, attempt.setId])
+
+  const share = async () => {
+    const text = `${attempt.setTitle}: ${attempt.total}문제 중 ${attempt.score}문제 맞혔어요 (${percent}점)`
+    try {
+      if (navigator.share) await navigator.share({ text })
+      else {
+        await navigator.clipboard.writeText(text)
+        setToast('결과를 복사했어요')
+      }
+    } catch (err) {
+      if (err.name !== 'AbortError') setToast('공유할 수 없어요')
+    }
+  }
 
   return (
     <div className="screen quizResult">
-      <ResultSummary setTitle={attempt.setTitle} correct={attempt.score} total={attempt.total} onClose={onHome} />
+      <ResultSummary setTitle={attempt.setTitle} correct={attempt.score} total={attempt.total}
+        onClose={() => onNavigate('home')} />
 
       <div className="resultStats">
         <ResultStat label="점수" value={`${percent}점`} />
         {elapsedSeconds != null && <ResultStat label="소요 시간" value={formatElapsed(elapsedSeconds)} />}
+        <ResultStat label="학급 평균 대비" value={diff == null ? '-' : `${diff > 0 ? '+' : ''}${diff}점`} />
       </div>
 
       <div className="resultActionRow">
-        <ResultActionButton icon="/assets/result/share.svg" label="결과 공유" disabled />
-        <ResultActionButton icon="/assets/result/saved.svg" label="학습 기록 저장됨" disabled />
-        <ResultActionButton icon="/assets/result/report.svg" label="오류 신고" disabled />
+        <ResultActionButton icon="/assets/result/share.svg" label="결과 공유" onClick={share} />
+        <ResultActionButton icon="/assets/result/saved.svg" label="학습 기록 저장됨"
+          onClick={() => onNavigate('my')} />
+        <ResultActionButton icon="/assets/result/report.svg" label="오류 신고"
+          onClick={() => onNavigate('report', {
+            targetType: 'QUESTION', targetId: q.id, title: `${attempt.setTitle} · ${selected + 1}번`,
+            setId: attempt.setId,
+          })} />
       </div>
+      {toast && <p className="resultToast" role="status">{toast}</p>}
 
       <div className="resultSectionHead">
         <h2 className="resultSectionTitle">문항별 결과</h2>
@@ -61,20 +97,22 @@ function QuizResult({ attempt, questions, elapsedSeconds, onHome, onSearch, onWr
           explanation={a.explanation || a.aiFeedback}
         />
       )}
+      <QuestionVote key={q.id} questionId={q.id} number={selected + 1} initial={q.myVote} />
 
-      {wrongCount > 0 && (
+      {similar && (
         <RecommendCard
           label="유사 문제 추천"
-          title="비슷한 유형 문제 풀어보기"
-          desc={`틀린 ${firstWrong + 1}번과 같은 유형`}
-          onClick={onSearch}
+          title={similar.title}
+          desc={`${similar.questionCount}문항 · 약 ${similar.metrics?.estimatedMinutes ?? similar.questionCount}분`}
+          onClick={() => onNavigate('setDetail', { setId: similar.id, from: 'search' })}
         />
       )}
 
       <div className="screenSpacer" />
       <div className="resultBar">
-        <button type="button" className="resultBarSecondary" onClick={onWrongNotes}>오답 노트 보기</button>
-        <button type="button" className="resultBarPrimary" onClick={onHome}>홈으로</button>
+        <button type="button" className="resultBarSecondary" onClick={() => onNavigate('wrongNotes')}>오답 노트 보기</button>
+        <button type="button" className="resultBarPrimary"
+          onClick={() => onNavigate('comments', { setId: attempt.setId, from: 'home' })}>평가 코멘트 달기</button>
       </div>
     </div>
   )

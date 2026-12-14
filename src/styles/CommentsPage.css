@@ -1,0 +1,14 @@
+.commentsHead { display: flex; align-items: center; gap: 12px; }
+.commentsHead h1 { font-size: 20px; font-weight: 800; }
+.commentsTabs { display: flex; gap: 8px; margin: 18px 0 6px; overflow-x: auto; }
+.commentsTabs .chip { flex: none; border-color: #333; color: #ccc; }
+.commentsTabs .chip.chipOn { border-color: #9355f6; background: #241838; color: #fff; }
+.commentsList { list-style: none; }
+.commentsReplies { padding-left: 22px; }
+.commentsEmpty { margin-top: 48px; text-align: center; font-size: 14px; color: #9a9a9a; }
+.commentsForm { position: sticky; bottom: 0; margin-top: auto; padding: 12px 0 4px; background: #000; }
+.commentsForm p { margin-bottom: 8px; font-size: 12px; color: #9a9a9a; }
+.commentsForm p button { margin-left: 8px; color: #9355f6; font-weight: 700; font-size: 12px; }
+.commentsForm div { display: flex; gap: 8px; }
+.commentsForm div button { flex: none; width: 48px; height: 48px; border-radius: 50%; background: #9355f6; color: #0b0b0b; font-size: 20px; font-weight: 800; }
+.commentsForm div button:disabled { opacity: 0.45; }

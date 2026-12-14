@@ -1,0 +1,17 @@
+.navigatorOverlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.6); }
+.navigatorSheet { width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; padding: 28px 24px 34px; border-radius: 28px 28px 0 0; background: #1c1c1c; color: #fff; }
+.navigatorHead { display: flex; justify-content: space-between; font-size: 22px; }
+.navigatorSub { margin-top: 4px; font-size: 14px; color: #9a9a9a; }
+.navigatorGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-top: 24px; justify-items: center; }
+.navigatorCell { width: 40px; height: 40px; border: 2px solid transparent; border-radius: 50%; background: #222; color: #fff; font-weight: 700; font-size: 14px; }
+.navigatorCell.isAnswered { background: #7a3be8; }
+.navigatorCell.isCurrent { border-color: #fff; }
+.navigatorCell:not(.isAnswered):not(.isCurrent) { border-color: #7a3be8; }
+.navigatorLeft { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.navigatorMark { flex: none; width: 26px; height: 26px; border: 2px solid #fff; border-radius: 50%; text-align: center; font-weight: 800; line-height: 22px; }
+.navigatorLeftText { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.navigatorLeftText small { font-size: 12px; color: #9a9a9a; }
+.navigatorLeft button { color: #fff; font-weight: 700; font-size: 13px; }
+.navigatorActions { display: flex; gap: 10px; margin-top: 32px; }
+.navigatorActions button { flex: 1; height: 56px; border-radius: 28px; background: #161616; color: #fff; font-weight: 700; font-size: 15px; }
+.navigatorActions button.isPrimary { flex: 1.3; background: #9355f6; color: #0b0b0b; }

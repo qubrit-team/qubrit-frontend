@@ -2,7 +2,8 @@ import Chip from './Chip'
 import '../styles/components/FilterBar.css'
 
 // 필터 아이콘 버튼(onOpenFilter, 없으면 숨김) + 가로 스크롤 칩. options: 문자열 배열, value: 선택된 값('' = 없음)
-function FilterBar({ options, value, onChange, onOpenFilter }) {
+// children: 과목 칩 뒤에 붙는 추가 칩
+function FilterBar({ options, value, onChange, onOpenFilter, children }) {
   return (
     <div className="filterBar">
       {onOpenFilter && (
@@ -14,6 +15,7 @@ function FilterBar({ options, value, onChange, onOpenFilter }) {
         {options.map((o) => (
           <Chip key={o} selected={value === o} onClick={() => onChange(o)}>{o}</Chip>
         ))}
+        {children}
       </div>
     </div>
   )

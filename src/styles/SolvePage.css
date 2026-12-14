@@ -17,7 +17,6 @@
 .solvePage .progress { height: 4px; border-radius: 4px; background: #262626; }
 .solvePage .progressFill { border-radius: 4px; background: #fff; }
 
-.solvePage .passageBox { margin-top: 28px; padding: 15px 18px; border-radius: 16px; background: #161616; font-size: 14px; line-height: 1.75; color: #ccc; white-space: pre-wrap; }
 .solvePage .questionText { margin-top: 24px; font-size: 18px; font-weight: 700; line-height: 1.5; color: #fff; white-space: pre-wrap; }
 
 .solvePage .choiceList { display: flex; flex-direction: column; margin-top: 8px; }
@@ -45,11 +44,4 @@
 .solvePage .quizPrev:disabled { opacity: 0.45; cursor: default; }
 .solvePage .quizNext:disabled { opacity: 0.4; cursor: default; }
 
-.solvePage .navigatorOverlay { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; background: rgba(0, 0, 0, 0.6); }
-.solvePage .navigatorSheet { width: 100%; max-width: 420px; padding: 24px; border-radius: 24px 24px 0 0; background: #161616; color: #fff; }
-.solvePage .navigatorHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 16px; }
-.solvePage .navigatorCloseText { font-size: 14px; color: #9a9a9a; }
-.solvePage .navigatorGrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
-.solvePage .navigatorCell { height: 48px; border-radius: 24px; background: #1e1e1e; font-size: 15px; font-weight: 600; color: #fff; }
-.solvePage .navigatorCell.isAnswered { background: #9355f6; color: #000; }
-.solvePage .navigatorCell.isCurrent { box-shadow: inset 0 0 0 2px #fff; }
+.solvePage .quizGridButton img { filter: brightness(0) invert(1); }

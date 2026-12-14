@@ -1,0 +1,5 @@
+.codeBlock { margin-top: 28px; padding: 15px 18px; border-radius: 16px; background: #161616; list-style: none; counter-reset: line; overflow-x: auto; }
+.codeBlock li { display: flex; gap: 14px; font-size: 14px; line-height: 1.8; counter-increment: line; }
+.codeBlock li::before { content: counter(line); flex: none; width: 18px; text-align: right; color: #777; }
+.codeBlock code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #eee; white-space: pre; }
+.codeBlockPlain { font-size: 14px; line-height: 1.75; color: #ccc; white-space: pre-wrap; }

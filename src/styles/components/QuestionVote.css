@@ -1,0 +1,7 @@
+.questionVote { margin-top: 16px; font-size: 13px; }
+.questionVoteRow { display: flex; align-items: center; gap: 8px; }
+.questionVoteRow span { flex: 1; color: #9a9a9a; }
+.questionVote button { padding: 8px 14px; border: 1px solid #333; border-radius: 999px; color: #ddd; font-size: 13px; }
+.questionVote button[aria-pressed='true'] { border-color: #9355f6; background: #241838; color: #fff; font-weight: 700; }
+.questionVoteReasons { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.questionVoteError { margin-top: 8px; color: #ff7a7f; }
