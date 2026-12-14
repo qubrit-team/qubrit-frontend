@@ -27,3 +27,6 @@ export async function login({ email, password }, autoLogin) {
 export const fetchMe = () => request('/api/auth/me')
 
 export const logout = clearToken
+
+export const resetPassword = (email, code, password) =>
+  request('/api/auth/password/reset', { method: 'POST', body: JSON.stringify({ email, code, password }) })

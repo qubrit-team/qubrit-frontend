@@ -36,7 +36,7 @@ function ForgotPasswordPage({ onNavigate }) {
       setCodeSent(true)
       setCode('')
       setCodeMsg({ text: '', tone: '' })
-      setEmailMsg({ text: '인증번호를 보냈어요. 5분 안에 입력해 주세요', tone: 'ok' })
+      setEmailMsg({ text: '가입된 이메일이에요. 인증번호를 보냈어요 (5분 안에 입력)', tone: 'ok' })
     } catch (err) {
       setEmailMsg({ text: describeError(err), tone: 'error' })
     } finally {
@@ -57,15 +57,14 @@ function ForgotPasswordPage({ onNavigate }) {
     }
   }
 
-  const next = () => {
-    // TODO: 백엔드에 비밀번호 재설정 API가 생기면 재설정 화면으로 이동
-  }
+  const next = () => onNavigate('resetPassword', { email, code })
 
   return (
     <div className="screen forgotPage">
       <BackButton src="/assets/signup/back.svg" onClick={() => onNavigate('login')} />
+      <img className="forgotMascot" src="/assets/illust/surprised.png" alt="" width="63" height="80" />
       <h1 className="screenTitle">비밀번호를<br />잊으셨나요?</h1>
-      <p className="screenDesc">가입한 이메일로 재설정 링크를 보내드려요.</p>
+      <p className="screenDesc">가입한 이메일로 인증번호를 보내드려요.</p>
 
       <TextField
         label="이메일"

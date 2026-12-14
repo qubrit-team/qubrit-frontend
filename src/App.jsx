@@ -26,6 +26,7 @@ import ClassUploadPage from "./pages/ClassUploadPage";
 import MaterialListPage from "./pages/MaterialListPage";
 import MaterialUploadPage from "./pages/MaterialUploadPage";
 import MaterialDetailPage from "./pages/MaterialDetailPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -55,6 +56,7 @@ const PAGES = {
   materials: MaterialListPage,
   materialUpload: MaterialUploadPage,
   materialDetail: MaterialDetailPage,
+  resetPassword: ResetPasswordPage,
 };
 
 function App() {
