@@ -3,7 +3,7 @@ import { useState } from 'react'
 import BackButton from '../components/BackButton'
 import TextField from '../components/TextField'
 import Button from '../components/Button'
-import { sendCode, verifyCode } from '../api/auth'
+import { sendResetCode, verifyCode } from '../api/auth'
 import { describeError } from '../api/http'
 import '../styles/ForgotPasswordPage.css'
 
@@ -32,7 +32,7 @@ function ForgotPasswordPage({ onNavigate }) {
     setSending(true)
     setEmailMsg({ text: '', tone: '' })
     try {
-      await sendCode(email)
+      await sendResetCode(email)
       setCodeSent(true)
       setCode('')
       setCodeMsg({ text: '', tone: '' })

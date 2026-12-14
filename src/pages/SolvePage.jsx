@@ -102,7 +102,7 @@ function SolvePage({ onNavigate, params }) {
   const { questions, baseSeconds, startedNow } = data
   const elapsed = baseSeconds + Math.max(0, now - startedNow) / 1000
   if (finished) {
-    return <QuizResult attempt={finished} questions={questions} elapsedSeconds={elapsed} onWrongNotes={() => onNavigate('my')} onHome={() => onNavigate('home')} onSearch={() => onNavigate('search')} />
+    return <QuizResult attempt={finished} questions={questions} elapsedSeconds={elapsed} onWrongNotes={() => onNavigate('wrongNotes')} onHome={() => onNavigate('home')} onSearch={() => onNavigate('search')} />
   }
 
   const q = questions[index]
