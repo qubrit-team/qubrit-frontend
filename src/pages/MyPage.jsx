@@ -103,7 +103,8 @@ function MyPage({ onNavigate }) {
       thumb={mascotFor(s.subject, s.id)}
       title={s.title}
       meta={`${s.subject} · ${s.questionCount}문항`}
-      status={VISIBILITY_LABEL[s.visibility]}
+      status={s.status === 'DRAFT' ? '작성 중' : VISIBILITY_LABEL[s.visibility]}
+      onClick={() => onNavigate('setDetail', { setId: s.id, from: 'my' })}
     />
   ))
   const solved = attempts.map((a) => (
