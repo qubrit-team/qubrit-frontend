@@ -8,28 +8,21 @@ import { fetchMe, logout } from '../api/auth'
 import { fetchMyAttempts } from '../api/attempts'
 import { fetchClassmatePopular, fetchRecommendations } from '../api/recommendations'
 import { searchSets } from '../api/sets'
+import { fetchNotices, fetchSchedules } from '../api/schedules'
+import ScheduleRow from '../components/ScheduleRow'
+import NoticeRow from '../components/NoticeRow'
+import { timeAgo } from '../utils/time'
 import { mascotFor } from '../utils/mascot'
 import '../styles/HomePage.css'
-
-// TODO: 서버 데이터 연동 (시험 D-day, 일정·공지)
-const EXAM = { name: '기말고사', dDay: 17 }
-const SCHEDULE = { month: '11월', day: 9, title: '자료구조 수행평가', from: '11.10 2교시', to: '11.9 (월) 3교시', dDay: 17 }
-const NOTICE = { title: '소프트웨어과 2-3 · 보고서 제출 안내', meta: '선생님 공지 · 오늘 08:10' }
-
-// 풀이 시작 시각을 "방금 전 / N분 전 / N시간 전 / N일 전"으로
-function timeAgo(iso) {
-  const min = Math.max(0, Math.floor((Date.now() - Date.parse(iso)) / 60000))
-  if (min < 1) return '방금 전'
-  if (min < 60) return `${min}분 전`
-  if (min < 60 * 24) return `${Math.floor(min / 60)}시간 전`
-  return `${Math.floor(min / (60 * 24))}일 전`
-}
 
 function HomePage({ onNavigate }) {
   const [user, setUser] = useState(null)
   const [resume, setResume] = useState(null) // 풀던 풀이
   const [recommend, setRecommend] = useState(null) // 풀던 게 없을 때 추천 { set, reason }
   const [popular, setPopular] = useState([])
+  const [schedules, setSchedules] = useState([])
+  const [notices, setNotices] = useState([])
+  const [tutorNotice, setTutorNotice] = useState(false)
   // 초대 링크로 들어온 경우 참여 화면으로 보낸다
   useEffect(() => {
     const code = takeInvite()
@@ -42,6 +35,11 @@ function HomePage({ onNavigate }) {
       .then(setUser)
       .catch(() => { logout(); onNavigate('login') })
   }, [onNavigate])
+
+  useEffect(() => {
+    fetchSchedules().then(setSchedules).catch(() => {})
+    fetchNotices().then(setNotices).catch(() => {})
+  }, [])
 
   // 풀던 풀이가 있으면 이어 풀기, 없으면 추천 세트를 보여준다
   useEffect(() => {
@@ -68,19 +66,22 @@ function HomePage({ onNavigate }) {
   const openSet = (setId) => onNavigate('setDetail', { setId, from: 'home' })
 
   if (!user) return null
+  const next = schedules[0]
   return (
     <MainLayout active="home" onNavigate={onNavigate} topBar={false} className="homeScreen">
       <div className="homePage">
         <header className="homeHeader">
           <div className="homeTopRow">
             <QubritLogo />
-            <button type="button" className="homeBell" aria-label="알림 (새 알림 4개)">
+            <button type="button" className="homeBell" aria-label="일정·공지 보기" onClick={() => onNavigate('schedule')}>
               <img src="/assets/home/bell.svg" alt="" width="24" height="24" />
-              <span className="homeBellDot" />
+              {notices.length > 0 && <span className="homeBellDot" />}
             </button>
           </div>
           <h1 className="homeTitle">
-            {user.nickname}님, {EXAM.name}까지<br />{EXAM.dDay}일 남았어요
+            {user.nickname}님, {!next ? <>오늘도<br />함께 풀어 봐요</>
+              : next.dday === 0 ? <>오늘은<br />{next.title} 날이에요</>
+              : <>{next.title}까지<br />{next.dday}일 남았어요</>}
           </h1>
         </header>
 
@@ -124,29 +125,29 @@ function HomePage({ onNavigate }) {
         </div>
 
         <div className="quickGrid">
-          <button type="button" className="quickLink"><span className="quickIcon" />AI 면접 연습</button>
-          <button type="button" className="quickLink"><span className="quickIcon" />과외쌤 AI</button>
+          <button type="button" className="quickLink">
+            <img src="/assets/illust/ai-mic.png" alt="" width="38" height="38" />AI 면접 연습
+          </button>
+          <button type="button" className="quickLink" onClick={() => setTutorNotice(true)}>
+            <img src="/assets/illust/ai-spark.png" alt="" width="38" height="38" />과외쌤 AI
+          </button>
         </div>
 
+        {tutorNotice && <p className="homeHint" role="status">과외쌤 AI는 아직 준비 중이에요</p>}
+
         <section className="homeSection">
-          <h2 className="sectionTitle">시험 일정 · 공지</h2>
+          <div className="sectionHead">
+            <h2 className="sectionTitle">시험 일정 · 공지</h2>
+            <button type="button" className="sectionMore" onClick={() => onNavigate('schedule')}>관리</button>
+          </div>
           <div className="feedList">
-            <div className="feedRow">
-              <div className="dateBadge"><span>{SCHEDULE.month}</span><b>{SCHEDULE.day}</b></div>
-              <div className="feedBody">
-                <p className="feedTitle">{SCHEDULE.title}</p>
-                <p className="feedMeta">{SCHEDULE.from} → <b>{SCHEDULE.to}</b></p>
-              </div>
-              <span className="feedDday">D-{SCHEDULE.dDay}</span>
-            </div>
-            <button type="button" className="feedRow">
-              <div className="noticeBadge"><img src="/assets/home/megaphone.svg" alt="" width="38" height="38" /></div>
-              <div className="feedBody">
-                <p className="feedTitle feedTitleNotice">{NOTICE.title}</p>
-                <p className="feedMeta">{NOTICE.meta}</p>
-              </div>
-              <img src="/assets/home/chevron.svg" alt="" width="18" height="18" />
-            </button>
+            {schedules.slice(0, 2).map((sc) => <ScheduleRow key={sc.id} schedule={sc} />)}
+            {notices.slice(0, 1).map((n) => (
+              <NoticeRow key={n.createdAt} notice={n} onClick={() => onNavigate('classRoom', { id: n.classroomId })} />
+            ))}
+            {schedules.length === 0 && notices.length === 0 && (
+              <p className="homeHint">시험 일정을 추가하면 D-day를 알려드려요</p>
+            )}
           </div>
         </section>
 
@@ -158,7 +159,7 @@ function HomePage({ onNavigate }) {
           <div className="popularGrid">
             {popular.map((p) => (
               <button key={p.id} type="button" className="popularCard" onClick={() => openSet(p.id)}>
-                <span className="popularThumb" />
+                <img className="popularThumb" src="/assets/illust/book.png" alt="" width="44" height="44" />
                 <span className="popularTitle"><span>{p.title}</span></span>
                 <span className="popularMeta">
                   {p.subject}

@@ -86,12 +86,15 @@ function MyPage({ onNavigate }) {
   const { me, home, analysis, sets, attempts } = data
   const accuracy = overallAccuracy(analysis?.subjects)
   const doneCount = attempts.filter((a) => a.status === 'DONE').length
+  // 내가 낸 세트들이 받은 평가(👍 비율)의 평균
+  const trusts = sets.items.map((s) => s.metrics?.trustScore).filter((v) => v != null)
+  const trust = trusts.length ? `${Math.round(trusts.reduce((a, b) => a + b, 0) / trusts.length)}%` : '-'
 
   const stats = [
     { label: '출제', value: sets.totalItems },
     { label: '풀이', value: doneCount },
     { label: '연속 학습', value: `${home.streak}일` },
-    { label: '신뢰도', value: '-' }, // TODO: 백엔드에 신뢰도 지표가 생기면 연동
+    { label: '신뢰도', value: trust },
   ]
 
   const created = sets.items.map((s) => (
@@ -123,7 +126,7 @@ function MyPage({ onNavigate }) {
         <StatsSummary items={stats} />
         <div className="myShortcuts">
           <ShortcutCard icon="/assets/my/note.svg" title="오답 노트" sub={`복습할 문제 ${home.wrongNoteCount}`} onClick={() => onNavigate('wrongNotes')} />
-          <ShortcutCard icon="/assets/my/analysis.svg" title="학습 분석" sub={accuracy === null ? '아직 기록이 없어요' : `정답률 ${accuracy}%`} />
+          <ShortcutCard icon="/assets/my/analysis.svg" title="학습 분석" sub={accuracy === null ? '아직 기록이 없어요' : `정답률 ${accuracy}%`} onClick={() => onNavigate('analysis')} />
           <ShortcutCard icon="/assets/my/interview.svg" title="면접 기록" sub="준비 중" />
           <ShortcutCard icon="/assets/create/folder.svg" title="자료실" sub="수업 자료 보기" onClick={() => onNavigate('materials', { from: 'my' })} />
         </div>

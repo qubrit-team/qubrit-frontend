@@ -28,6 +28,8 @@ import MaterialUploadPage from "./pages/MaterialUploadPage";
 import MaterialDetailPage from "./pages/MaterialDetailPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
+import SchedulePage from "./pages/SchedulePage";
+import AnalysisPage from "./pages/AnalysisPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -59,6 +61,8 @@ const PAGES = {
   materialDetail: MaterialDetailPage,
   onboarding: OnboardingPage,
   resetPassword: ResetPasswordPage,
+  schedule: SchedulePage,
+  analysis: AnalysisPage,
 };
 
 function App() {
