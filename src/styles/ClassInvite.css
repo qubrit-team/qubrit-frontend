@@ -1,0 +1,14 @@
+.invitePage { text-align: center; }
+.inviteArt { align-self: center; margin-top: 20px; }
+.inviteFrom { margin-top: 16px; font-size: 14px; color: #9a9a9a; }
+.inviteName { margin-top: 8px; font-size: 24px; font-weight: 800; line-height: 1.4; }
+.inviteMeta { margin-top: 8px; font-size: 13px; color: #9a9a9a; }
+.inviteStats { display: flex; justify-content: center; gap: 40px; margin-top: 24px; }
+.inviteStats dt { font-size: 12px; color: #9a9a9a; }
+.inviteStats dd { margin-top: 4px; font-size: 20px; font-weight: 800; }
+.inviteDivider { margin: 28px 0 10px; font-size: 13px; color: #9a9a9a; }
+.inviteCodeForm { display: flex; gap: 8px; }
+.inviteCodeForm input { text-align: center; letter-spacing: 6px; font-weight: 800; }
+.inviteCodeForm button { flex: none; }
+.inviteCodeForm input.isEmail { text-align: left; letter-spacing: 0; font-weight: 400; }
+.inviteRenew { align-self: center; margin-top: 16px; }

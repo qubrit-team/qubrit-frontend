@@ -1,0 +1,13 @@
+.roomSetRow { display: flex; align-items: center; gap: 10px; padding: 12px 0; }
+.roomSetMain { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; text-align: left; color: #fff; }
+.roomSetMain:disabled { cursor: default; }
+.roomSetIcon { flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 14px; background: #1e1e1e; }
+.roomSetText { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.roomSetText strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; }
+.roomSetText small { font-size: 12px; color: #9a9a9a; }
+.roomSetText b { color: #fff; }
+.roomSetSolve { flex: none; padding: 9px 16px; border-radius: 999px; background: #9355f6; color: #0b0b0b; font-size: 13px; font-weight: 800; }
+.roomSetAgain { flex: none; width: 36px; height: 36px; border-radius: 50%; background: #1e1e1e; color: #fff; font-size: 11px; }
+.roomSetProgress { flex: none; font-size: 13px; color: #9a9a9a; }
+.roomSetProgress b { font-size: 17px; color: #fff; }
+.roomSetState { flex: none; font-size: 12px; font-weight: 700; color: #9a9a9a; }

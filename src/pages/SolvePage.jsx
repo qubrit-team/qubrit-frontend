@@ -88,7 +88,7 @@ function SolvePage({ onNavigate, params }) {
     }
   }, [data, finished])
 
-  const leave = () => onNavigate(from)
+  const leave = () => onNavigate(from, params.fromParams)
 
   if (loadError) {
     return (

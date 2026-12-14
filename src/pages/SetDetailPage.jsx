@@ -141,7 +141,7 @@ function SetDetailPage({ onNavigate, params }) {
       <div className="screenSpacer" />
       <StartBar
         startLabel="풀이 시작하기"
-        onStart={() => onNavigate('solve', { setId: info.id, from })}
+        onStart={() => onNavigate('solve', { setId: info.id, from, fromParams: params.fromParams })}
         onShare={share}
       />
     </div>

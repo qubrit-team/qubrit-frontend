@@ -19,6 +19,10 @@ import AiSourcePage from "./pages/AiSourcePage";
 import CloneSetPage from "./pages/CloneSetPage";
 import CommentsPage from "./pages/CommentsPage";
 import ReportPage from "./pages/ReportPage";
+import JoinClassroomPage from "./pages/JoinClassroomPage";
+import ClassInvitePage from "./pages/ClassInvitePage";
+import ClassRoomDetailPage from "./pages/ClassRoomDetailPage";
+import ClassUploadPage from "./pages/ClassUploadPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -41,6 +45,10 @@ const PAGES = {
   cloneSet: CloneSetPage,
   comments: CommentsPage,
   report: ReportPage,
+  joinClassroom: JoinClassroomPage,
+  classInvite: ClassInvitePage,
+  classRoom: ClassRoomDetailPage,
+  classUpload: ClassUploadPage,
 };
 
 function App() {

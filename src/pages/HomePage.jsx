@@ -1,5 +1,6 @@
 // 홈 화면 (시험 D-day, 이어 풀기, 바로가기, 시험 일정·공지, 친구들이 많이 푼 문제)
 import { useEffect, useState } from 'react'
+import { takeInvite } from '../utils/invite'
 import MainLayout from '../components/MainLayout'
 import ProgressBar from '../components/ProgressBar'
 import QubritLogo from '../components/QubritLogo'
@@ -29,6 +30,12 @@ function HomePage({ onNavigate }) {
   const [resume, setResume] = useState(null) // 풀던 풀이
   const [recommend, setRecommend] = useState(null) // 풀던 게 없을 때 추천 { set, reason }
   const [popular, setPopular] = useState([])
+  // 초대 링크로 들어온 경우 참여 화면으로 보낸다
+  useEffect(() => {
+    const code = takeInvite()
+    if (code) onNavigate('joinClassroom', { code, via: 'LINK' })
+  }, [onNavigate])
+
 
   useEffect(() => {
     fetchMe()

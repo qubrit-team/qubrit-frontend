@@ -25,3 +25,4 @@ select.darkInput option { background: #161616; }
 .formBanner { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #161616; font-size: 13px; }
 .formBanner span { flex: 1; min-width: 0; }
 .formBanner button { font-weight: 700; color: #9355f6; }
+input[type="date"].darkInput, select.darkInput { color-scheme: dark; }

@@ -8,8 +8,8 @@ export const createClassroom = (payload) =>
   request('/api/classrooms', { method: 'POST', body: JSON.stringify(payload) })
 
 // 참여 코드로 학급에 참여
-export const joinClassroom = (code) =>
-  request('/api/classrooms/join', { method: 'POST', body: JSON.stringify({ code }) })
+export const joinClassroom = (code, via = 'CODE') =>
+  request('/api/classrooms/join', { method: 'POST', body: JSON.stringify({ code, via }) })
 
 // 나에게 온 초대 (응답하지 않은 것만)
 export const fetchInvites = () => request('/api/classrooms/invites')
@@ -23,3 +23,19 @@ export const fetchClassroomSubjects = () => request('/api/classroom-subjects')
 
 export const addClassroomSubject = (name) =>
   request('/api/classroom-subjects', { method: 'POST', body: JSON.stringify({ name }) })
+
+export const previewClassroom = (code) => request(`/api/classrooms/preview?${new URLSearchParams({ code })}`)
+export const fetchRoom = (id) => request(`/api/classrooms/${id}`)
+export const fetchRoomFeed = (id) => request(`/api/classrooms/${id}/feed`)
+export const fetchRoomSets = (id, kind) => request(`/api/classrooms/${id}/sets?kind=${kind}`)
+export const fetchRoomMembers = (id) => request(`/api/classrooms/${id}/members`)
+export const fetchJoinRequests = (id) => request(`/api/classrooms/${id}/requests`)
+export const answerJoinRequest = (id, requestId, accept) =>
+  request(`/api/classrooms/${id}/requests/${requestId}/${accept ? 'accept' : 'decline'}`, { method: 'POST' })
+
+const post = (path, body) => request(path, { method: 'POST', body: JSON.stringify(body) })
+export const shareSet = (id, body) => post(`/api/classrooms/${id}/sets`, body)
+export const postNotice = (id, content) => post(`/api/classrooms/${id}/notices`, { content })
+export const createAssignment = (id, body) => post(`/api/classrooms/${id}/assignments`, body)
+export const inviteByEmail = (id, email) => post(`/api/classrooms/${id}/invites`, { email })
+export const renewJoinCode = (id) => request(`/api/classrooms/${id}/code`, { method: 'POST' })

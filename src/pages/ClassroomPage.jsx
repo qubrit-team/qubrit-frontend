@@ -6,7 +6,7 @@ import ClassroomListItem from '../components/ClassroomListItem'
 import JoinCodeButton from '../components/JoinCodeButton'
 import CreateClassroomButton from '../components/CreateClassroomButton'
 import {
-  fetchMyClassrooms, fetchInvites, joinClassroom, acceptInvite, declineInvite,
+  fetchMyClassrooms, fetchInvites, acceptInvite, declineInvite,
 } from '../api/classrooms'
 import { describeError } from '../api/http'
 import '../styles/ClassroomPage.css'
@@ -48,11 +48,7 @@ function ClassroomPage({ onNavigate }) {
     }
   }
 
-  const join = () => {
-    // TODO: 참여 코드 입력 화면(Figma)이 나오면 prompt 대신 교체
-    const code = window.prompt('참여 코드를 입력해 주세요')
-    if (code?.trim()) run(() => joinClassroom(code))
-  }
+  const join = () => onNavigate('joinClassroom')
 
   const create = () => onNavigate('createClassroom')
 
@@ -81,8 +77,7 @@ function ClassroomPage({ onNavigate }) {
 
         <ul className="classroomList">
           {rooms?.map((room) => (
-            // TODO: 학급 상세 화면이 생기면 이동 연결
-            <ClassroomListItem key={room.id} classroom={room} />
+            <ClassroomListItem key={room.id} classroom={room} onClick={() => onNavigate('classRoom', { id: room.id })} />
           ))}
         </ul>
 
