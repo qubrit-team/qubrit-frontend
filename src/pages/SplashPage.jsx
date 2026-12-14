@@ -15,7 +15,7 @@ function SplashPage({ onNavigate }) {
 
   return (
     <div className="splashPage">
-      <img className="splashLogo" src="/assets/splash/logo.svg" alt="Qubrit" width="183" height="48" />
+      <img className="splashLogo" src="/assets/splash/logo.png" alt="Qubrit" width="195" height="48" />
       <p className="splashSlogan">함께 만들고, 함께 믿는 퀴즈 플랫폼</p>
     </div>
   )

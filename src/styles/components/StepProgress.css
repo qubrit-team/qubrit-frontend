@@ -1,0 +1,3 @@
+.stepProgress { display: flex; gap: 6px; margin-top: 14px; }
+.stepProgress span { flex: 1; height: 4px; border-radius: 4px; background: #262626; }
+.stepProgress span.isOn { background: #9355f6; }

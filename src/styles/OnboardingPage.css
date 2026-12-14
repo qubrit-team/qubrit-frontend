@@ -1,0 +1,12 @@
+.onboardSearch { margin-top: 22px; }
+.onboardSchools { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; list-style: none; }
+.onboardSchools button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; border-radius: 16px; color: #fff; text-align: left; }
+.onboardSchools button span { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.onboardSchools strong { font-size: 15px; }
+.onboardSchools small { font-size: 12px; color: #9a9a9a; }
+.onboardSchools button[aria-pressed='true'] { background: #1e1e1e; }
+.onboardSchools button[aria-pressed='true'] i { width: 24px; height: 24px; border-radius: 50%; background: #9355f6 url('/assets/createClassroom/check.svg') center / 13px no-repeat; }
+.onboardAsk { margin-top: 24px; font-size: 13px; color: #9a9a9a; }
+.onboardAsk button { color: #fff; font-size: 13px; font-weight: 800; }
+.darkTile.onboardMajor { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; }
+.onboardChips { display: flex; flex-wrap: wrap; gap: 8px; }
