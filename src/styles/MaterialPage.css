@@ -1,0 +1,26 @@
+.screen.materialPage { padding-bottom: 100px; }
+.materialTop { display: flex; justify-content: space-between; align-items: center; }
+.materialTop select { max-width: 60%; padding: 8px 14px; border: 0; border-radius: 999px; background: #161616; color: #fff; font-size: 13px; font-weight: 800; color-scheme: dark; }
+.materialTopActions { display: flex; gap: 16px; }
+.materialTopActions button { color: #fff; font-size: 14px; font-weight: 700; }
+.materialTopActions button[aria-pressed] { font-size: 20px; }
+.materialTitle { margin: 12px 0 16px; font-size: 24px; font-weight: 800; }
+.materialChips { display: flex; gap: 8px; margin-top: 16px; overflow-x: auto; }
+.materialChips .chip { flex: none; border-color: #333; color: #ccc; }
+.materialChips .chip.chipOn { border-color: #9355f6; background: #241838; color: #fff; }
+.materialSort { margin: 16px 0 4px; text-align: right; font-size: 12px; color: #9a9a9a; }
+.materialList { list-style: none; }
+.materialEmpty { margin: 32px 0; text-align: center; font-size: 14px; color: #9a9a9a; }
+.materialUpload { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); height: 56px; padding: 0 28px; border-radius: 28px; background: #9355f6; color: #0b0b0b; font-weight: 800; font-size: 14px; white-space: nowrap; box-shadow: 0 8px 24px rgba(147, 85, 246, 0.35); }
+.materialDrop { display: flex; justify-content: center; margin-top: 22px; padding: 28px 16px; border: 1px dashed #555; border-radius: 16px; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; overflow-wrap: anywhere; }
+.materialDrop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.materialPreview { display: flex; align-items: center; justify-content: center; height: 230px; margin-top: 16px; border-radius: 20px; background: #161616; overflow: hidden; font-weight: 800; color: #777; }
+.materialPreview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.materialPreview iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+.materialMeta { margin-top: 14px; font-size: 12px; color: #9a9a9a; }
+.materialName { margin-top: 6px; font-size: 22px; font-weight: 800; }
+.materialDesc { margin-top: 12px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+.materialActions { display: flex; gap: 8px; margin-top: 18px; }
+.materialActions .secondaryBtn { flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.materialActions .isWaiting { color: #777; }
+.materialLinked { display: flex; justify-content: space-between; margin: 26px 0 4px; font-size: 16px; font-weight: 800; }

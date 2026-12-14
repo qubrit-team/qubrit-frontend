@@ -125,6 +125,7 @@ function MyPage({ onNavigate }) {
           <ShortcutCard icon="/assets/my/note.svg" title="오답 노트" sub={`복습할 문제 ${home.wrongNoteCount}`} onClick={() => onNavigate('wrongNotes')} />
           <ShortcutCard icon="/assets/my/analysis.svg" title="학습 분석" sub={accuracy === null ? '아직 기록이 없어요' : `정답률 ${accuracy}%`} />
           <ShortcutCard icon="/assets/my/interview.svg" title="면접 기록" sub="준비 중" />
+          <ShortcutCard icon="/assets/create/folder.svg" title="자료실" sub="수업 자료 보기" onClick={() => onNavigate('materials', { from: 'my' })} />
         </div>
         <section className="myActivity">
           <ActivityTabs options={TABS} value={tab} onChange={setTab} />

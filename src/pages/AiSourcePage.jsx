@@ -91,7 +91,9 @@ function AiSourcePage({ onNavigate, params }) {
           <button type="button" aria-label="자료 빼기" onClick={() => setMaterial(null)}>×</button>
         </div>
       ) : (
-        <p className="sourceEmpty">파일을 올리거나, 주제만 적어도 돼요</p>
+        <button type="button" className="sourceEmpty" onClick={() => onNavigate('materials', { picking: true })}>
+          자료실에서 고르기 · 파일을 올리거나 주제만 적어도 돼요
+        </button>
       )}
       <div className="sourceTypes">
         {FILE_TYPES.map(([label, accept]) => (

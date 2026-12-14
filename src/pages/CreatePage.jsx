@@ -29,7 +29,7 @@ function CreatePage({ onNavigate }) {
         </div>
 
         <div className="createMenu">
-          <CreateMenuItem icon="/assets/create/folder.svg" title="학습 자료에서 만들기" desc="자료실의 PDF·이미지를 골라 시작해요" />
+          <CreateMenuItem icon="/assets/create/folder.svg" title="학습 자료에서 만들기" desc="자료실의 PDF·이미지를 골라 시작해요" onClick={() => onNavigate('materials', { picking: true })} />
           <CreateMenuItem icon="/assets/create/scroll.svg" title="기존 세트 복제 · 수정" desc="내가 만든 세트를 복사해 고쳐요" onClick={() => onNavigate('cloneSet')} />
         </div>
       </div>

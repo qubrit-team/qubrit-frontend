@@ -23,6 +23,9 @@ import JoinClassroomPage from "./pages/JoinClassroomPage";
 import ClassInvitePage from "./pages/ClassInvitePage";
 import ClassRoomDetailPage from "./pages/ClassRoomDetailPage";
 import ClassUploadPage from "./pages/ClassUploadPage";
+import MaterialListPage from "./pages/MaterialListPage";
+import MaterialUploadPage from "./pages/MaterialUploadPage";
+import MaterialDetailPage from "./pages/MaterialDetailPage";
 
 const PAGES = {
   splash: SplashPage,
@@ -49,6 +52,9 @@ const PAGES = {
   classInvite: ClassInvitePage,
   classRoom: ClassRoomDetailPage,
   classUpload: ClassUploadPage,
+  materials: MaterialListPage,
+  materialUpload: MaterialUploadPage,
+  materialDetail: MaterialDetailPage,
 };
 
 function App() {
