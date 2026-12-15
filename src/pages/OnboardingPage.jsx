@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import StepHeader from '../components/StepHeader'
 import StepProgress from '../components/StepProgress'
 import SchoolStep from '../components/SchoolStep'
+import DepartmentPicker from '../components/DepartmentPicker'
 import { saveProfile } from '../api/me'
 import { fetchSubjects } from '../api/subjects'
 import { joinClassroom } from '../api/classrooms'
@@ -10,10 +11,6 @@ import { describeError } from '../api/http'
 import '../styles/DarkForm.css'
 import '../styles/OnboardingPage.css'
 
-const MAJORS = [
-  ['소프트웨어과', 'software'], ['기계과', 'machine'], ['전자과', 'electronics'],
-  ['전기과', 'electric'], ['회계과', 'accounting'], ['조리과', 'cooking'],
-]
 const COMMON_SUBJECTS = ['국어', '수학', '영어', 'NCS 직업기초', '전공 면접']
 
 function OnboardingPage({ onNavigate }) {
@@ -65,22 +62,14 @@ function OnboardingPage({ onNavigate }) {
       </StepHeader>
       <StepProgress step={step} total={3} />
 
-      {step === 1 && <SchoolStep value={school} onChange={setSchool} />}
+      {step === 1 && <SchoolStep value={school} onChange={(v) => { setSchool(v); setDepartment('') }} />}
 
       {step === 2 && (
         <>
           <h1 className="formTitle">{'학과와 학년을\n알려주세요'}</h1>
           <p className="formSub">{school}</p>
           <p className="formLabel">학과 · 전공</p>
-          <div className="darkGrid3">
-            {MAJORS.map(([name, icon]) => (
-              <button key={name} type="button" aria-pressed={department === name}
-                className={`darkTile onboardMajor ${department === name ? 'isOn' : ''}`} onClick={() => setDepartment(name)}>
-                <img src={`/assets/illust/major-${icon}.png`} alt="" width="48" height="48" />
-                {name}
-              </button>
-            ))}
-          </div>
+          <DepartmentPicker key={school} school={school} value={department} onChange={setDepartment} />
           <p className="formLabel">학년</p>
           <div className="darkGrid3">
             {[1, 2, 3].map((g) => (

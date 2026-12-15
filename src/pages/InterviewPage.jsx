@@ -7,6 +7,7 @@ import { fetchProfile } from '../api/me'
 import { describeError } from '../api/http'
 import { askMicrophone, canRecognize } from '../utils/speech'
 import { LEVELS, TYPE_LABEL } from '../utils/interview'
+import { interviewMajor } from '../utils/department'
 import '../styles/DarkForm.css'
 import '../styles/InterviewPage.css'
 
@@ -43,7 +44,8 @@ function InterviewPage({ onNavigate }) {
     Promise.all([fetchInterviewMajors(), fetchProfile().catch(() => null)])
       .then(([list, profile]) => {
         setMajors(list)
-        setMajor(list.includes(profile?.department) ? profile.department : list[0] ?? '')
+        const mine = interviewMajor(profile?.department)
+        setMajor(list.includes(mine) ? mine : list[0] ?? '')
       })
       .catch((err) => setError(describeError(err)))
   }, [])

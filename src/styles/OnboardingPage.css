@@ -8,5 +8,4 @@
 .onboardSchools button[aria-pressed='true'] i { width: 24px; height: 24px; border-radius: 50%; background: #9355f6 url('/assets/createClassroom/check.svg') center / 13px no-repeat; }
 .onboardAsk { margin-top: 24px; font-size: 13px; color: #9a9a9a; }
 .onboardAsk button { color: #fff; font-size: 13px; font-weight: 800; }
-.darkTile.onboardMajor { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 8px; }
 .onboardChips { display: flex; flex-wrap: wrap; gap: 8px; }

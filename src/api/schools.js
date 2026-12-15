@@ -5,3 +5,5 @@ export const searchSchools = (query) => request(`/api/schools?query=${encodeURIC
 
 export const requestSchool = (name) =>
   request('/api/schools/requests', { method: 'POST', body: JSON.stringify({ name }) })
+
+export const fetchDepartments = (name) => request(`/api/schools/departments?name=${encodeURIComponent(name)}`)
