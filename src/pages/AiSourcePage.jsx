@@ -83,7 +83,7 @@ function AiSourcePage({ onNavigate, params }) {
 
       {material ? (
         <div className="sourceCard">
-          <img src="/assets/create/folder.svg" alt="" width="42" height="42" />
+          <img src="/assets/illust/folder.png" alt="" width="46" height="46" />
           <span>
             <strong>{material.fileName}</strong>
             <small>{material.subject} · 자료실에서 가져옴</small>
@@ -147,6 +147,7 @@ function AiSourcePage({ onNavigate, params }) {
         <span>주관식 <strong>{count - mcqCount}개</strong></span>
       </div>
       <input className="ratioSlider" type="range" min="0" max={count} value={mcqCount}
+        style={{ '--fill': `${count ? (mcqCount / count) * 100 : 0}%` }}
         aria-label="객관식 개수" onChange={(e) => setMcq(Number(e.target.value))} />
 
       <div className="formFooter">

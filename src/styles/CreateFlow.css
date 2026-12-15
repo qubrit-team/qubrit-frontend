@@ -53,4 +53,8 @@
 .countRow { display: flex; align-items: center; justify-content: space-between; margin-top: 22px; }
 .countRow .formLabel { margin: 0; }
 .ratioLabels { display: flex; justify-content: space-between; font-size: 13px; color: #ddd; }
-.ratioSlider { width: 100%; margin-top: 14px; accent-color: #9355f6; }
+.ratioSlider { width: 100%; height: 28px; margin-top: 14px; appearance: none; background: transparent; }
+.ratioSlider::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #9355f6 var(--fill), #262626 var(--fill)); }
+.ratioSlider::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12px; border: 0; border-radius: 50%; background: #9355f6; }
+.ratioSlider::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(to right, #9355f6 var(--fill), #262626 var(--fill)); }
+.ratioSlider::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: #9355f6; }

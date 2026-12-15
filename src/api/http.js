@@ -55,6 +55,7 @@ export async function request(path, options = {}) {
 export function describeError(err) {
   if (!(err instanceof ApiError)) return "알 수 없는 오류가 발생했어요.";
   if (err.status === 0) return err.message;
+  if ((err.status === 502 || err.status === 503) && err.message) return err.message;
   if (err.status >= 500)
     return "서버에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
   return (
