@@ -9,6 +9,9 @@ export const checkEmail = (email) =>
 export const sendCode = (email) =>
   request('/api/auth/send-code', { method: 'POST', body: JSON.stringify({ email }) })
 
+export const sendResetCode = (email) =>
+  request('/api/auth/password/send-code', { method: 'POST', body: JSON.stringify({ email }) })
+
 export const verifyCode = (email, code) =>
   request('/api/auth/verify-code', { method: 'POST', body: JSON.stringify({ email, code }) })
 
@@ -24,3 +27,6 @@ export async function login({ email, password }, autoLogin) {
 export const fetchMe = () => request('/api/auth/me')
 
 export const logout = clearToken
+
+export const resetPassword = (email, code, password) =>
+  request('/api/auth/password/reset', { method: 'POST', body: JSON.stringify({ email, code, password }) })

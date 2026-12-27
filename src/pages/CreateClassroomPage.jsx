@@ -85,7 +85,7 @@ function CreateClassroomPage({ onNavigate }) {
     setBusy(true)
     setError('')
     try {
-      await createClassroom({
+      const room = await createClassroom({
         name: name.trim(),
         school: school.trim() || undefined,
         grade: Number(grade),
@@ -94,7 +94,7 @@ function CreateClassroomPage({ onNavigate }) {
         joinMode,
         memberUploadAllowed: memberUpload,
       })
-      onNavigate('classroom')
+      onNavigate('classInvite', { id: room.id, created: true })
     } catch (err) {
       setError(describeError(err))
       setBusy(false)

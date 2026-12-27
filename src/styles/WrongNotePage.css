@@ -1,16 +1,19 @@
 /* 오답 노트 (다크 테마, 마이 화면과 같은 배경) */
-.wrongNotePage { flex: 1; display: flex; flex-direction: column; gap: 22px; padding: 56px 1px 24px; }
-.wrongNotePage .wrongNoteTitle { margin-top: -10px; font-size: 22px; font-weight: 700; letter-spacing: -0.4px; color: #fff; }
-.wrongNotePage .wrongNoteGroups { display: flex; flex-direction: column; gap: 28px; list-style: none; }
-.wrongNotePage .wrongNoteGroup { display: flex; flex-direction: column; gap: 12px; }
-.wrongNotePage .wrongNoteGroup ul { list-style: none; }
-.wrongNotePage .wrongNoteQuestions { display: flex; flex-direction: column; gap: 8px; margin-left: 62px; }
-.wrongNotePage .wrongNoteQuestion { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #161616; }
-.wrongNotePage .wrongNoteContent { min-width: 0; font-size: 14px; line-height: 1.4; color: #fff; }
-.wrongNotePage .wrongNoteCount { flex-shrink: 0; font-size: 12px; color: #9a9a9a; }
-.wrongNotePage .wrongNoteNotice { font-size: 14px; color: #9a9a9a; }
-.wrongNotePage .wrongNoteError { color: #ff6b5e; }
-.wrongNotePage .wrongNoteHead { display: flex; align-items: center; gap: 8px; }
-.wrongNotePage .wrongNoteHead ul { flex: 1; min-width: 0; }
-.wrongNotePage .wrongNoteToggle { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; transition: transform 0.15s; }
-.wrongNotePage .wrongNoteToggle.isOpen { transform: rotate(180deg); }
+.wrongNotePage { flex: 1; display: flex; flex-direction: column; gap: 20px; padding: 56px 1px 24px; color: #fff; }
+.wrongNotePage .wrongNoteTitle { margin-top: -8px; font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+.wrongNoteSummary { margin-top: 6px; font-size: 14px; color: #9a9a9a; }
+.wrongNoteSummary strong { color: #fff; }
+.wrongNoteChips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.wrongNoteChips button { flex-shrink: 0; height: 36px; padding: 0 16px; border: 1px solid #333; border-radius: 18px; color: #ccc; font-size: 13px; }
+.wrongNoteChips button.isOn { border-color: #9355f6; background: #231838; color: #fff; font-weight: 800; }
+.wrongNoteNotice { font-size: 14px; color: #9a9a9a; }
+.wrongNoteError { color: #ff6b5e; }
+.wrongNoteEmpty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 0; font-size: 14px; color: #9a9a9a; }
+.wrongNoteAll, .wrongNoteMore { height: 44px; border: 1px solid #333; border-radius: 22px; color: #fff; font-size: 14px; font-weight: 700; }
+.wrongNoteCards, .wrongNoteSets { display: flex; flex-direction: column; gap: 14px; list-style: none; }
+.wrongNoteSets li { display: flex; align-items: center; gap: 12px; }
+.wrongNoteSets img { border-radius: 14px; background: #1e1e1e; object-fit: contain; }
+.wrongNoteSets span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.wrongNoteSets strong { font-size: 15px; }
+.wrongNoteSets small { font-size: 12px; color: #8a8a8a; }
+.wrongNoteSets button { height: 34px; padding: 0 16px; border-radius: 17px; background: #9355f6; color: #000; font-size: 13px; font-weight: 800; }

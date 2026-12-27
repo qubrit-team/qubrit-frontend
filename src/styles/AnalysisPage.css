@@ -1,0 +1,9 @@
+.analysisPage { padding-bottom: 34px; }
+.analysisSummary { margin-top: 12px; padding: 16px; border-radius: 16px; background: #161616; font-size: 14px; line-height: 1.6; color: #ddd; }
+.analysisList { display: flex; flex-direction: column; gap: 16px; list-style: none; }
+.analysisList li { display: flex; flex-direction: column; gap: 8px; }
+.analysisList p { display: flex; justify-content: space-between; font-size: 14px; }
+.analysisList span { color: #9a9a9a; }
+.analysisList .progress { height: 6px; border-radius: 6px; background: #262626; }
+.analysisList .progressFill { border-radius: 6px; background: #9355f6; }
+.analysisWeak { display: flex; flex-direction: column; gap: 8px; padding-left: 18px; font-size: 14px; color: #ddd; }

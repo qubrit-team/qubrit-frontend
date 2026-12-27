@@ -1,0 +1,19 @@
+.wrongCard { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 22px; background: #161616; color: #fff; }
+.wrongCardHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.wrongCardBadge { flex-shrink: 0; padding: 4px 8px; border-radius: 6px; background: #fff; color: #000; font-size: 11px; font-weight: 800; }
+.wrongCardFrom { min-width: 0; font-size: 12px; color: #8a8a8a; text-align: right; }
+.wrongCardContent { font-size: 16px; font-weight: 700; line-height: 1.5; white-space: pre-wrap; }
+.wrongCardAnswers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wrongCardAnswers p { padding: 10px 12px; border-radius: 12px; background: #1e1e1e; font-size: 13px; overflow-wrap: anywhere; }
+.wrongCardAnswers p.isMine { background: #2a2a2a; }
+.wrongCardExplain { font-size: 14px; line-height: 1.6; color: #bbb; white-space: pre-wrap; }
+.wrongCardExplain strong { color: #fff; }
+.wrongCardMemoLabel { font-size: 12px; font-weight: 700; color: #ccc; }
+.wrongCardMemo { width: 100%; padding: 12px 14px; border: 0; border-radius: 12px; background: #000; color: #fff; font: inherit; font-size: 13px; resize: vertical; }
+.wrongCardStatus { font-size: 12px; color: #8a8a8a; }
+.wrongCardActions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.wrongCardActions > * { display: flex; align-items: center; justify-content: center; height: 46px; border-radius: 23px; font-size: 14px; font-weight: 800; }
+.wrongCardRetry { background: #9355f6; color: #000; }
+.wrongCardResolve { background: #000; color: #fff; }
+.wrongCardDone { color: #8a8a8a; }
+.wrongCardActions button:disabled { opacity: 0.4; }

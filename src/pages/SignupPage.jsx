@@ -7,7 +7,7 @@ import Checkbox from "../components/Checkbox";
 // import TermsView from '../components/TermsView'
 import PasswordRules from "../components/PasswordRules";
 import { checkPassword } from "../utils/password";
-import { checkEmail, sendCode, verifyCode, signup } from "../api/auth";
+import { checkEmail, sendCode, verifyCode, signup, login } from "../api/auth";
 import { ApiError, describeError } from "../api/http";
 import "../styles/SignupPage.css";
 
@@ -127,7 +127,13 @@ function SignupPage({ onNavigate }) {
     setFormError("");
     try {
       await signup({ email, password, nickname });
-      onNavigate("login");
+      try {
+        // 가입 직후 바로 로그인해서 온보딩으로 이어간다
+        await login({ email, password }, false);
+        onNavigate("onboarding");
+      } catch {
+        onNavigate("login");
+      }
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
         // 중복확인 이후 다른 사람이 먼저 가입한 경우

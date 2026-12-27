@@ -1,0 +1,8 @@
+.roomMembers h2 { margin: 22px 0 6px; font-size: 15px; font-weight: 800; }
+.roomMembers ul { list-style: none; }
+.roomMembers li { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
+.roomMembers li .roomSetText { flex: 1; }
+.memberAvatar { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #1e1e1e; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.memberBadge { flex: none; padding: 5px 10px; border-radius: 999px; background: #1e1e1e; font-size: 11px; font-weight: 800; }
+.roomMembers li button { flex: none; padding: 8px 14px; border-radius: 999px; background: #1e1e1e; color: #fff; font-size: 13px; font-weight: 700; }
+.roomMembers li button.isPrimary { background: #9355f6; color: #0b0b0b; }

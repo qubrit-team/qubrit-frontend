@@ -1,0 +1,4 @@
+.schedulePage { padding-bottom: 34px; }
+.scheduleList { display: flex; flex-direction: column; gap: 16px; }
+.scheduleForm { display: flex; flex-direction: column; gap: 8px; }
+.scheduleForm input[type='date'] { color-scheme: dark; }

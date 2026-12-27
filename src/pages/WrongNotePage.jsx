@@ -1,142 +1,150 @@
-// 오답 노트 화면 (마이 > 오답 노트): 틀린 문제를 출제된 세트별로 묶어 보여준다
+// 오답 노트 화면 (마이 > 오답 노트): 문제별 복습 카드
 import { useEffect, useState } from 'react'
 import MainLayout from '../components/MainLayout'
 import BackButton from '../components/BackButton'
-import FilterBar from '../components/FilterBar'
-import ActivityTabs from '../components/ActivityTabs'
-import ActivityListItem from '../components/ActivityListItem'
-import { fetchWrongNotes } from '../api/study'
-import { fetchSubjects } from '../api/subjects'
+import WrongNoteCard from '../components/WrongNoteCard'
+import { fetchWrongNotes, fetchWrongNoteSummary, resolveWrongNote, retryWrongNotes } from '../api/study'
 import { describeError } from '../api/http'
 import { mascotFor } from '../utils/mascot'
 import '../styles/WrongNotePage.css'
 
-const TABS = [
-  { value: 'todo', label: '복습 필요' },
-  { value: 'done', label: '해결됨' },
-]
-const PAGE_SIZE = 50
-const MAX_PAGES = 10 // 한 번에 불러오는 최대 페이지 (500개)
+const PAGE_SIZE = 20
 
-// 오답을 세트별로 묶는다. 서버가 최근 틀린 순으로 주므로 먼저 나온 세트가 위에 온다.
-function groupBySet(notes) {
-  const groups = new Map()
-  notes.forEach((n) => {
-    if (!groups.has(n.setId)) {
-      groups.set(n.setId, { setId: n.setId, setTitle: n.setTitle, subject: n.subject, notes: [] })
-    }
-    groups.get(n.setId).notes.push(n)
-  })
-  return [...groups.values()]
-}
-
-async function fetchAllWrongNotes({ subject, resolved }) {
-  const all = []
-  for (let page = 0; page < MAX_PAGES; page += 1) {
-    const res = await fetchWrongNotes({ subject, resolved, page, size: PAGE_SIZE })
-    all.push(...res.items)
-    if (all.length >= res.totalItems || res.items.length === 0) break
-  }
-  return all
-}
+// filter: { kind: 'all' | 'subject' | 'repeated' | 'done', subject }
+const query = (filter) => ({
+  subject: filter.kind === 'subject' ? filter.subject : '',
+  repeated: filter.kind === 'repeated',
+  resolved: filter.kind === 'done',
+})
 
 function WrongNotePage({ onNavigate }) {
-  const [tab, setTab] = useState('todo')
-  const [subjects, setSubjects] = useState([])
-  const [subject, setSubject] = useState('') // '' = 전체
-  const [notes, setNotes] = useState(null) // null = 불러오는 중
+  const [summary, setSummary] = useState(null)
+  const [filter, setFilter] = useState({ kind: 'all' })
+  const [list, setList] = useState(null) // { items, totalItems, page }
+  const [version, setVersion] = useState(0)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [open, setOpen] = useState(() => new Set()) // 펼친 세트 id
 
   useEffect(() => {
-    fetchSubjects().then(setSubjects).catch(() => {}) // 과목 칩이 없어도 목록은 볼 수 있다
-  }, [])
+    fetchWrongNoteSummary().then(setSummary).catch(() => {})
+  }, [version])
 
   useEffect(() => {
     let ignore = false
-    fetchAllWrongNotes({ subject, resolved: tab === 'done' })
-      .then((res) => {
-        if (ignore) return
-        setNotes(res)
-        setError('')
-      })
+    fetchWrongNotes({ ...query(filter), size: PAGE_SIZE })
+      .then((res) => !ignore && setList({ items: res.items, totalItems: res.totalItems, page: 0 }))
       .catch((err) => {
         if (ignore) return
-        setNotes([])
+        setList({ items: [], totalItems: 0, page: 0 })
         setError(describeError(err))
       })
     return () => { ignore = true }
-  }, [tab, subject])
+  }, [filter, version])
 
-  const changeTab = (value) => {
-    setNotes(null)
-    setTab(value)
-  }
-  const changeSubject = (s) => {
-    setNotes(null)
-    setSubject((prev) => (prev === s ? '' : s))
+  const choose = (next) => {
+    setList(null)
+    setError('')
+    setFilter(next)
   }
 
-  const toggle = (setId) => setOpen((prev) => {
-    const next = new Set(prev)
-    if (next.has(setId)) next.delete(setId)
-    else next.add(setId)
-    return next
+  const run = async (action) => {
+    setBusy(true)
+    setError('')
+    try {
+      await action()
+    } catch (err) {
+      setError(describeError(err))
+    }
+    setBusy(false)
+  }
+
+  const more = () => run(async () => {
+    const page = list.page + 1
+    const res = await fetchWrongNotes({ ...query(filter), page, size: PAGE_SIZE })
+    setList({ items: [...list.items, ...res.items], totalItems: res.totalItems, page })
   })
 
-  const groups = notes ? groupBySet(notes) : []
+  const retry = (body) => run(async () => {
+    const attempt = await retryWrongNotes(body)
+    onNavigate('solve', { setId: attempt.setId, from: 'wrongNotes' })
+  })
+
+  const resolve = (id) => run(async () => {
+    await resolveWrongNote(id)
+    setVersion((v) => v + 1)
+  })
+
+  const chips = [
+    { kind: 'all', label: '전체', count: summary?.unresolved },
+    ...(summary?.subjects ?? []).map((s) => ({ kind: 'subject', subject: s.subject, label: s.subject, count: s.count })),
+    { kind: 'repeated', label: '반복 오답', count: summary?.repeated },
+    { kind: 'done', label: '복습 완료' },
+  ]
+  const sets = [...new Map((list?.items ?? []).map((n) => [n.setId, n])).values()]
 
   return (
     <MainLayout active="my" onNavigate={onNavigate} topBar={false} className="myScreen">
       <div className="wrongNotePage">
         <BackButton src="/assets/backBtnWhite.svg" onClick={() => onNavigate('my')} />
-        <h1 className="wrongNoteTitle">오답 노트</h1>
-        <FilterBar options={subjects} value={subject} onChange={changeSubject} />
-        <ActivityTabs options={TABS} value={tab} onChange={changeTab} />
+        <div>
+          <h1 className="wrongNoteTitle">오답 노트</h1>
+          {summary && (
+            <p className="wrongNoteSummary">
+              복습할 문제 <strong>{summary.unresolved}</strong> · 이번 주 복습 완료 {summary.resolvedThisWeek}
+            </p>
+          )}
+        </div>
+        <div className="wrongNoteChips">
+          {chips.map((c) => {
+            const on = filter.kind === c.kind && filter.subject === c.subject
+            return (
+              <button key={`${c.kind}${c.subject ?? ''}`} type="button" aria-pressed={on}
+                className={on ? 'isOn' : ''} onClick={() => choose({ kind: c.kind, subject: c.subject })}>
+                {c.label}{c.count != null && ` ${c.count}`}
+              </button>
+            )
+          })}
+        </div>
 
         {error && <p className="wrongNoteNotice wrongNoteError" role="alert">{error}</p>}
-        {notes?.length === 0 && !error && (
-          <p className="wrongNoteNotice">
-            {tab === 'todo' ? '복습할 오답이 없어요' : '아직 해결한 오답이 없어요'}
-          </p>
+        {list?.items.length === 0 && !error && (
+          <div className="wrongNoteEmpty">
+            <img src="/assets/illust/wrong-note.png" alt="" width="96" />
+            <p>{filter.kind === 'done' ? '아직 복습을 마친 문제가 없어요' : '복습할 오답이 없어요'}</p>
+          </div>
         )}
 
-        <ul className="wrongNoteGroups">
-          {groups.map((g) => (
-            <li key={g.setId} className="wrongNoteGroup">
-              <div className="wrongNoteHead">
-                <ul>
-                  <ActivityListItem
-                    thumb={mascotFor(g.subject, g.setId)}
-                    title={g.setTitle}
-                    meta={g.subject}
-                    status={`오답 ${g.notes.length}`}
-                    onClick={() => onNavigate('setDetail', { setId: g.setId, from: 'wrongNotes' })}
-                  />
-                </ul>
-                <button
-                  type="button"
-                  className={`wrongNoteToggle ${open.has(g.setId) ? 'isOpen' : ''}`}
-                  aria-label={open.has(g.setId) ? '틀린 문제 접기' : '틀린 문제 펼치기'}
-                  aria-expanded={open.has(g.setId)}
-                  onClick={() => toggle(g.setId)}
-                >
-                  <img src="/assets/chevronDown.svg" alt="" width="20" height="20" />
-                </button>
-              </div>
-              {open.has(g.setId) && (
-                <ul className="wrongNoteQuestions">
-                  {g.notes.map((n) => (
-                    <li key={n.id} className="wrongNoteQuestion">
-                      <span className="wrongNoteContent">{n.content}</span>
-                      <span className="wrongNoteCount">{n.wrongCount}번 틀림</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
+        {filter.kind !== 'done' && filter.kind !== 'repeated' && list?.items.length > 1 && (
+          <button type="button" className="wrongNoteAll" disabled={busy}
+            onClick={() => retry({ subject: filter.subject })}>
+            오답 모아 다시 풀기
+          </button>
+        )}
+
+        <ul className="wrongNoteCards">
+          {list?.items.map((n) => (
+            <WrongNoteCard key={n.id} note={n} busy={busy}
+              onRetry={() => retry({ wrongNoteId: n.id })} onResolve={() => resolve(n.id)} />
           ))}
         </ul>
+        {list && list.items.length < list.totalItems && (
+          <button type="button" className="wrongNoteMore" disabled={busy} onClick={more}>더 보기</button>
+        )}
+
+        {sets.length > 0 && (
+          <ul className="wrongNoteSets">
+            {sets.map((n) => (
+              <li key={n.setId}>
+                <img src={mascotFor(n.subject, n.setId)} alt="" width="48" height="48" />
+                <span>
+                  <strong>{n.setTitle}</strong>
+                  <small>{n.subject}</small>
+                </span>
+                <button type="button" onClick={() => onNavigate('setDetail', { setId: n.setId, from: 'wrongNotes' })}>보기</button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </MainLayout>
   )

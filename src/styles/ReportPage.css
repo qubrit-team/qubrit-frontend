@@ -1,0 +1,5 @@
+.reportFlag { align-self: center; margin-top: 12px; }
+.reportReasons { display: flex; flex-direction: column; gap: 6px; }
+.reportReasons .radioOption { background: transparent; border-color: #262626; }
+.reportReasons .radioOptionText strong { color: #fff; }
+.reportReasons .radioOptionText small { color: #9a9a9a; }

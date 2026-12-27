@@ -42,3 +42,4 @@
 .filterSheetFooter { display: flex; gap: 10px; margin-top: 40px; }
 .filterReset { width: 92px; height: 56px; border-radius: 999px; background: #161616; font-size: 15px; font-weight: 700; color: #fff; }
 .filterApply { flex: 1; height: 56px; border-radius: 999px; background: #7a45d8; font-size: 16px; font-weight: 700; color: #000; }
+.filterEmpty { font-size: 13px; color: #9a9a9a; }

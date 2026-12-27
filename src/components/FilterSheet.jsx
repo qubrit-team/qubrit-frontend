@@ -5,14 +5,16 @@ import '../styles/components/FilterSheet.css'
 const CLOSE_MS = 250
 const DRAG_CLOSE_PX = 100 // 이만큼 이상 끌어내리면 닫는다
 
-const DIFFICULTIES = ['하', '중', '상']
-// TODO: 백엔드에 태그 목록이 생기면 API로 교체
-const TAGS = ['#리스트', '#기말고사', '#반복문', '#함수', '#딕셔너리', '#정보처리기능사']
+const DIFFICULTIES = [['EASY', '하'], ['MEDIUM', '중'], ['HARD', '상']]
+const COUNT_DELAY_MS = 250
+
+const toggle = (list, value) => (list.includes(value) ? list.filter((v) => v !== value) : [...list, value])
 
 // 하단에서 올라오는 검색 필터 시트. 적용 전까지는 draft로만 들고 있다가 "보기"를 눌러야 반영한다.
-// TODO: 백엔드가 난이도/신뢰도/태그/푼 문제 제외 필터를 지원하면 검색 요청에 연결
-function FilterSheet({ value, total, onApply, onClose }) {
+// countFor(draft): 그 조건으로 검색했을 때의 결과 수
+function FilterSheet({ value, tags, countFor, onApply, onClose }) {
   const [draft, setDraft] = useState(value)
+  const [count, setCount] = useState(null)
   const [closing, setClosing] = useState(false)
   const [dragY, setDragY] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -33,6 +35,16 @@ function FilterSheet({ value, total, onApply, onClose }) {
     return () => document.removeEventListener('keydown', onKey)
   }, [close])
   useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => {
+    let ignore = false
+    const t = setTimeout(() => {
+      countFor(draft).then((n) => !ignore && setCount(n)).catch(() => !ignore && setCount(null))
+    }, COUNT_DELAY_MS)
+    return () => {
+      ignore = true
+      clearTimeout(t)
+    }
+  }, [draft, countFor])
 
   // 핸들/헤더를 잡고 끌어내리기
   const onDragStart = (e) => {
@@ -52,8 +64,6 @@ function FilterSheet({ value, total, onApply, onClose }) {
   }
 
   const update = (patch) => setDraft((d) => ({ ...d, ...patch }))
-  const toggleTag = (tag) =>
-    update({ tags: draft.tags.includes(tag) ? draft.tags.filter((t) => t !== tag) : [...draft.tags, tag] })
 
   return (
     <div className="filterSheetRoot">
@@ -84,15 +94,15 @@ function FilterSheet({ value, total, onApply, onClose }) {
         <fieldset className="filterGroup">
           <legend>난이도</legend>
           <div className="filterDifficulty">
-            {DIFFICULTIES.map((d) => (
+            {DIFFICULTIES.map(([key, label]) => (
               <button
-                key={d}
+                key={key}
                 type="button"
-                aria-pressed={draft.difficulty === d}
-                className={`filterPill ${draft.difficulty === d ? 'isOn' : ''}`}
-                onClick={() => update({ difficulty: draft.difficulty === d ? '' : d })}
+                aria-pressed={draft.difficulty.includes(key)}
+                className={`filterPill ${draft.difficulty.includes(key) ? 'isOn' : ''}`}
+                onClick={() => update({ difficulty: toggle(draft.difficulty, key) })}
               >
-                {d}
+                {label}
               </button>
             ))}
           </div>
@@ -119,17 +129,18 @@ function FilterSheet({ value, total, onApply, onClose }) {
         <fieldset className="filterGroup">
           <legend>태그</legend>
           <div className="filterTags">
-            {TAGS.map((t) => (
+            {tags.map((t) => (
               <button
                 key={t}
                 type="button"
-                aria-pressed={draft.tags.includes(t)}
-                className={`filterTag ${draft.tags.includes(t) ? 'isOn' : ''}`}
-                onClick={() => toggleTag(t)}
+                aria-pressed={draft.tag.includes(t)}
+                className={`filterTag ${draft.tag.includes(t) ? 'isOn' : ''}`}
+                onClick={() => update({ tag: toggle(draft.tag, t) })}
               >
-                {t}
+                #{t}
               </button>
             ))}
+            {tags.length === 0 && <p className="filterEmpty">아직 등록된 태그가 없어요</p>}
           </div>
         </fieldset>
 
@@ -147,7 +158,7 @@ function FilterSheet({ value, total, onApply, onClose }) {
 
         <footer className="filterSheetFooter">
           <button type="button" className="filterReset" onClick={() => setDraft(DEFAULT_FILTERS)}>초기화</button>
-          <button type="button" className="filterApply" onClick={() => dismiss(() => onApply(draft))}>{total}개 보기</button>
+          <button type="button" className="filterApply" onClick={() => dismiss(() => onApply(draft))}>{count == null ? '결과' : `${count}개`} 보기</button>
         </footer>
       </div>
     </div>

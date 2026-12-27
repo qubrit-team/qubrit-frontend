@@ -1,0 +1,5 @@
+.stepHeader { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.stepHeaderBtn { display: flex; }
+.stepHeaderNote { font-size: 13px; color: #9a9a9a; }
+.stepHeaderRight { margin-left: auto; font-size: 14px; color: #9a9a9a; }
+.stepHeaderRight strong { color: #fff; }

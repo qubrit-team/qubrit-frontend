@@ -29,7 +29,10 @@ export async function request(path, options = {}) {
     res = await fetch(`${BASE_URL}${path}`, {
       ...options,
       headers: {
-        "Content-Type": "application/json",
+        // 파일 업로드(FormData)는 브라우저가 Content-Type을 정하게 둔다
+        ...(options.body instanceof FormData
+          ? {}
+          : { "Content-Type": "application/json" }),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
     });
@@ -52,6 +55,7 @@ export async function request(path, options = {}) {
 export function describeError(err) {
   if (!(err instanceof ApiError)) return "알 수 없는 오류가 발생했어요.";
   if (err.status === 0) return err.message;
+  if ((err.status === 502 || err.status === 503) && err.message) return err.message;
   if (err.status >= 500)
     return "서버에 문제가 생겼어요. 잠시 후 다시 시도해 주세요.";
   return (
